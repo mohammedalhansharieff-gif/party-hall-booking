@@ -32,9 +32,9 @@ export const BookingPage: React.FC = () => {
       <div>
         <Link
           to={`/halls/${selectedHall.id}`}
-          className="inline-flex items-center space-x-1.5 text-xs font-semibold text-slate-500 hover:text-indigo-600 transition"
+          className="inline-flex items-center space-x-2 text-sm font-bold text-black hover:text-neutral-700 transition"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-4 h-4 text-black stroke-[2.5]" />
           <span>Change Slot / Back to Hall Details</span>
         </Link>
       </div>
@@ -43,7 +43,7 @@ export const BookingPage: React.FC = () => {
         <h1 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900">
           Complete Your Reservation
         </h1>
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-black font-medium">
           Provide primary customer details to reserve your venue slot.
         </p>
       </div>
@@ -94,7 +94,7 @@ export const BookingPage: React.FC = () => {
               </div>
 
               <div className="pt-4 flex justify-between items-center">
-                <span className="text-xs text-slate-500 font-semibold uppercase tracking-wider">
+                <span className="text-xs text-black font-bold uppercase tracking-wider">
                   Slot Rate
                 </span>
                 <span className="text-lg font-bold text-slate-900">

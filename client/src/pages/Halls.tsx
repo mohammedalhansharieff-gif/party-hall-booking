@@ -50,7 +50,7 @@ export const Halls: React.FC = () => {
         <h1 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900">
           Banquet & Wedding Halls
         </h1>
-        <p className="text-sm text-slate-600">
+        <p className="text-base text-black font-semibold">
           Discover handpicked venues curated for marriage ceremonies, receptions, family parties, and galas.
         </p>
       </div>
@@ -60,7 +60,7 @@ export const Halls: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Search */}
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
+            <Search className="w-4 h-4 text-black absolute left-3.5 top-3.5" />
             <input
               type="text"
               value={search}
@@ -72,9 +72,9 @@ export const Halls: React.FC = () => {
 
           {/* Min Capacity */}
           <div className="flex items-center space-x-3 bg-slate-50 px-4 py-2 rounded-xl border border-slate-200">
-            <Users className="w-4 h-4 text-slate-500 shrink-0" />
+            <Users className="w-4 h-4 text-black shrink-0" />
             <div className="flex-1">
-              <div className="flex justify-between text-xs font-semibold text-slate-600 mb-1">
+              <div className="flex justify-between text-xs font-bold text-black mb-1">
                 <span>Min Capacity</span>
                 <span className="text-indigo-600">{minCapacity ? `${minCapacity}+ guests` : 'Any'}</span>
               </div>
@@ -92,9 +92,9 @@ export const Halls: React.FC = () => {
 
           {/* Max Price */}
           <div className="flex items-center space-x-3 bg-slate-50 px-4 py-2 rounded-xl border border-slate-200">
-            <IndianRupee className="w-4 h-4 text-slate-500 shrink-0" />
+            <IndianRupee className="w-4 h-4 text-black shrink-0" />
             <div className="flex-1">
-              <div className="flex justify-between text-xs font-semibold text-slate-600 mb-1">
+              <div className="flex justify-between text-xs font-bold text-black mb-1">
                 <span>Max Price / Slot</span>
                 <span className="text-indigo-600">
                   {maxPrice < 100000 ? `₹${maxPrice.toLocaleString('en-IN')}` : 'Any Price'}
@@ -117,9 +117,9 @@ export const Halls: React.FC = () => {
           <div className="flex justify-end pt-2 border-t border-slate-100">
             <button
               onClick={handleReset}
-              className="inline-flex items-center space-x-1.5 text-xs font-semibold text-slate-500 hover:text-indigo-600"
+              className="inline-flex items-center space-x-1.5 text-xs font-bold text-black hover:text-neutral-700"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="w-3.5 h-3.5 text-black" />
               <span>Reset Filters</span>
             </button>
           </div>
@@ -131,8 +131,8 @@ export const Halls: React.FC = () => {
         <LoadingSpinner message="Searching matching venues..." />
       ) : halls.length === 0 ? (
         <div className="py-16 text-center bg-white rounded-2xl border border-slate-200 p-8 space-y-3">
-          <p className="text-slate-700 font-semibold text-lg">No halls match your search criteria</p>
-          <p className="text-slate-400 text-sm">
+          <p className="text-slate-900 font-bold text-lg">No halls match your search criteria</p>
+          <p className="text-black font-medium text-sm">
             Try adjusting your capacity slider, price limits, or search keywords.
           </p>
           <button

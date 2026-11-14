@@ -81,8 +81,8 @@ export const SlotSelector: React.FC<SlotSelectorProps> = ({
                 <span className="font-semibold text-slate-900 text-base">{slot.label}</span>
                 {statusBadge}
               </div>
-              <div className="flex items-center space-x-2 text-xs text-slate-500">
-                <Clock className="w-3.5 h-3.5 text-slate-400" />
+              <div className="flex items-center space-x-2 text-xs text-black font-medium">
+                <Clock className="w-3.5 h-3.5 text-black" />
                 <span>
                   {slot.startTime} – {slot.endTime}
                 </span>
@@ -91,7 +91,7 @@ export const SlotSelector: React.FC<SlotSelectorProps> = ({
 
             <div className="flex items-center justify-between sm:justify-end space-x-4">
               <div className="text-right">
-                <div className="text-xs text-slate-500">Rental Rate</div>
+                <div className="text-xs text-black font-semibold">Rental Rate</div>
                 <div className="text-base font-bold text-slate-900">
                   ₹{slot.price.toLocaleString('en-IN')}
                 </div>

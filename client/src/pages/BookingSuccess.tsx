@@ -52,7 +52,7 @@ export const BookingSuccess: React.FC = () => {
         <h1 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900">
           Booking Confirmed!
         </h1>
-        <p className="text-sm text-slate-600 max-w-md mx-auto">
+        <p className="text-sm text-black font-medium max-w-md mx-auto">
           Thank you for choosing GrandVenues. Your reservation has been recorded and an email notification has been generated.
         </p>
       </div>
@@ -61,7 +61,7 @@ export const BookingSuccess: React.FC = () => {
       <div className="bg-white rounded-3xl border border-slate-200/90 shadow-lg p-6 sm:p-8 space-y-6">
         <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider block mb-1">
+            <span className="text-xs font-bold text-black uppercase tracking-wider block mb-1">
               Booking Reference Number
             </span>
             <span className="font-mono text-2xl font-bold text-indigo-600">{bookingRef}</span>
@@ -84,19 +84,19 @@ export const BookingSuccess: React.FC = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
               <div>
-                <span className="text-xs text-slate-400 block font-medium">Venue Hall</span>
+                <span className="text-xs text-black block font-semibold">Venue Hall</span>
                 <span className="font-semibold text-slate-800">{booking.hall?.name}</span>
               </div>
 
               <div>
-                <span className="text-xs text-slate-400 block font-medium">Booking Status</span>
+                <span className="text-xs text-black block font-semibold">Booking Status</span>
                 <div className="mt-1">
                   <Badge status={booking.status} size="sm" />
                 </div>
               </div>
 
               <div>
-                <span className="text-xs text-slate-400 block font-medium">Event Date</span>
+                <span className="text-xs text-black block font-semibold">Event Date</span>
                 <span className="font-semibold text-slate-800">
                   {new Date(booking.date).toLocaleDateString('en-IN', {
                     weekday: 'long',
@@ -108,19 +108,19 @@ export const BookingSuccess: React.FC = () => {
               </div>
 
               <div>
-                <span className="text-xs text-slate-400 block font-medium">Time Slot</span>
+                <span className="text-xs text-black block font-semibold">Time Slot</span>
                 <span className="font-semibold text-slate-800">
                   {booking.timeSlot?.label} ({booking.timeSlot?.startTime} – {booking.timeSlot?.endTime})
                 </span>
               </div>
 
               <div>
-                <span className="text-xs text-slate-400 block font-medium">Customer Name</span>
+                <span className="text-xs text-black block font-semibold">Customer Name</span>
                 <span className="font-semibold text-slate-800">{booking.customerName}</span>
               </div>
 
               <div>
-                <span className="text-xs text-slate-400 block font-medium">Total Paid / Due</span>
+                <span className="text-xs text-black block font-semibold">Total Paid / Due</span>
                 <span className="font-bold text-slate-900 text-base">
                   ₹{booking.totalAmount?.toLocaleString('en-IN')} ({booking.paymentStatus})
                 </span>

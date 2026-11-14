@@ -79,7 +79,7 @@ export const Home: React.FC = () => {
               Celebrate Your Most Cherished Moments In <span className="text-gold-gradient">Elegance</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
+            <p className="text-base sm:text-lg text-black font-medium leading-relaxed max-w-2xl mx-auto">
               Browse world-class wedding ballrooms, open garden pavilions, and convention halls. Check live slot availability by date and secure your booking seamlessly.
             </p>
 
@@ -104,15 +104,15 @@ export const Home: React.FC = () => {
             <div className="grid grid-cols-3 gap-6 pt-12 border-t border-slate-200/80 max-w-xl mx-auto text-center">
               <div>
                 <p className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">100%</p>
-                <p className="text-xs text-slate-500 font-medium mt-1">Live Availability</p>
+                <p className="text-xs text-black font-bold mt-1">Live Availability</p>
               </div>
               <div>
                 <p className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">0</p>
-                <p className="text-xs text-slate-500 font-medium mt-1">Double Booking Guard</p>
+                <p className="text-xs text-black font-bold mt-1">Double Booking Guard</p>
               </div>
               <div>
                 <p className="font-serif text-2xl sm:text-3xl font-bold text-slate-900">2,500+</p>
-                <p className="text-xs text-slate-500 font-medium mt-1">Happy Celebrations</p>
+                <p className="text-xs text-black font-bold mt-1">Happy Celebrations</p>
               </div>
             </div>
           </div>
@@ -168,12 +168,12 @@ export const Home: React.FC = () => {
                 <Star key={i} className="w-4 h-4 fill-amber-500" />
               ))}
             </div>
-            <p className="text-sm text-slate-600 italic leading-relaxed">
+            <p className="text-sm text-black font-medium italic leading-relaxed">
               "Booking the Grand Imperial Ballroom online was effortless! Checking the availability calendar in real-time saved us multiple trips across town."
             </p>
             <div className="border-t border-slate-200/60 pt-3">
               <p className="font-bold text-slate-900 text-sm">Ananya & Siddharth</p>
-              <p className="text-xs text-slate-400">Wedding Reception, December</p>
+              <p className="text-xs text-black font-semibold">Wedding Reception, December</p>
             </div>
           </div>
 
@@ -183,12 +183,12 @@ export const Home: React.FC = () => {
                 <Star key={i} className="w-4 h-4 fill-amber-500" />
               ))}
             </div>
-            <p className="text-sm text-slate-600 italic leading-relaxed">
+            <p className="text-sm text-black font-medium italic leading-relaxed">
               "The glass pavilion was breathtaking for our corporate gala. The confirmation email arrived instantly with arrival guides and contact details."
             </p>
             <div className="border-t border-slate-200/60 pt-3">
               <p className="font-bold text-slate-900 text-sm">Vikram Mehta</p>
-              <p className="text-xs text-slate-400">Corporate Director</p>
+              <p className="text-xs text-black font-semibold">Corporate Director</p>
             </div>
           </div>
 
@@ -198,12 +198,12 @@ export const Home: React.FC = () => {
                 <Star key={i} className="w-4 h-4 fill-amber-500" />
               ))}
             </div>
-            <p className="text-sm text-slate-600 italic leading-relaxed">
+            <p className="text-sm text-black font-medium italic leading-relaxed">
               "Transparent pricing with no hidden charges. The slot selector clearly showed morning and evening options. Highly recommend GrandVenues!"
             </p>
             <div className="border-t border-slate-200/60 pt-3">
               <p className="font-bold text-slate-900 text-sm">Kavita Iyer</p>
-              <p className="text-xs text-slate-400">Engagement Ceremony</p>
+              <p className="text-xs text-black font-semibold">Engagement Ceremony</p>
             </div>
           </div>
         </div>
@@ -219,7 +219,7 @@ export const Home: React.FC = () => {
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900">
             How GrandVenues Booking Works
           </h2>
-          <p className="text-slate-600 text-sm mt-3 leading-relaxed">
+          <p className="text-black text-base mt-2 font-semibold leading-relaxed">
             Reserve your celebration venue smoothly without physical office visits or waiting in lines.
           </p>
         </div>
@@ -231,7 +231,7 @@ export const Home: React.FC = () => {
               01
             </div>
             <h3 className="font-serif text-xl font-bold text-slate-900">Choose Hall & Date</h3>
-            <p className="text-slate-600 text-sm leading-relaxed">
+            <p className="text-black text-sm leading-relaxed font-medium">
               Explore hall capacities, photos, and amenities. Pick your desired event date to view live availability across Morning, Evening, or Full Day slots.
             </p>
           </div>
@@ -242,7 +242,7 @@ export const Home: React.FC = () => {
               02
             </div>
             <h3 className="font-serif text-xl font-bold text-slate-900">Instant Slot Hold</h3>
-            <p className="text-slate-600 text-sm leading-relaxed">
+            <p className="text-black text-sm leading-relaxed font-medium">
               Lock your desired time slot instantly. Our automated concurrency engine prevents double bookings and guarantees zero overlaps.
             </p>
           </div>
@@ -253,7 +253,7 @@ export const Home: React.FC = () => {
               03
             </div>
             <h3 className="font-serif text-xl font-bold text-slate-900">Confirmation & Passes</h3>
-            <p className="text-slate-600 text-sm leading-relaxed">
+            <p className="text-black text-sm leading-relaxed font-medium">
               Receive booking reference receipts directly via email. Pay securely online or settle at the venue manager desk before the celebration.
             </p>
           </div>
@@ -270,7 +270,7 @@ export const Home: React.FC = () => {
           <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900">
             Frequently Asked Questions
           </h2>
-          <p className="text-black text-sm mt-3 font-medium">
+          <p className="text-black text-base mt-2 font-semibold">
             Everything you need to know about slot reservations, policies, and hall amenities.
           </p>
         </div>
@@ -296,7 +296,7 @@ export const Home: React.FC = () => {
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-6 pb-5 pt-1 text-slate-600 text-sm leading-relaxed border-t border-amber-900/5">
+                  <div className="px-6 pb-5 pt-1 text-black font-medium text-sm leading-relaxed border-t border-amber-900/5">
                     {faq.a}
                   </div>
                 )}

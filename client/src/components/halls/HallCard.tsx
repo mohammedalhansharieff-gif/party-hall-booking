@@ -36,7 +36,7 @@ export const HallCard: React.FC<HallCardProps> = ({ hall }) => {
       {/* Content */}
       <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
         <div>
-          <div className="flex items-center space-x-1.5 text-xs text-slate-500 mb-1.5">
+          <div className="flex items-center space-x-1.5 text-xs text-black font-semibold mb-1.5">
             <MapPin className="w-3.5 h-3.5 text-[#A17619] shrink-0" />
             <span className="truncate">{hall.location || 'Central City'}</span>
           </div>
@@ -45,7 +45,7 @@ export const HallCard: React.FC<HallCardProps> = ({ hall }) => {
             {hall.name}
           </h3>
 
-          <p className="mt-2 text-sm text-slate-600 line-clamp-2 leading-relaxed">
+          <p className="mt-2 text-sm text-black font-normal line-clamp-2 leading-relaxed">
             {hall.description || 'Premium venue equipped with modern banquet amenities and personalized event setups.'}
           </p>
         </div>

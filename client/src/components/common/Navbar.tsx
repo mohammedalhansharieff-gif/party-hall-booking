@@ -29,7 +29,7 @@ export const Navbar: React.FC = () => {
               <span className="font-serif text-2xl font-bold tracking-tight text-slate-900 group-hover:text-indigo-600 transition-colors">
                 GrandVenues
               </span>
-              <span className="block text-[10px] uppercase tracking-widest text-slate-400 font-semibold">
+              <span className="block text-[10px] uppercase tracking-widest text-black font-bold">
                 Party & Wedding Halls
               </span>
             </div>
@@ -39,27 +39,27 @@ export const Navbar: React.FC = () => {
           <div className="hidden md:flex items-center space-x-8">
             <Link
               to="/"
-              className={`text-sm font-semibold transition-colors ${
-                isActive('/') ? 'text-indigo-600' : 'text-slate-600 hover:text-slate-900'
+              className={`text-sm font-bold transition-colors ${
+                isActive('/') ? 'text-indigo-600' : 'text-black hover:text-[#835D12]'
               }`}
             >
               Home
             </Link>
             <Link
               to="/halls"
-              className={`text-sm font-semibold transition-colors ${
-                isActive('/halls') ? 'text-indigo-600' : 'text-slate-600 hover:text-slate-900'
+              className={`text-sm font-bold transition-colors ${
+                isActive('/halls') ? 'text-indigo-600' : 'text-black hover:text-[#835D12]'
               }`}
             >
               Browse Halls
             </Link>
             <Link
               to="/check-booking"
-              className={`text-sm font-semibold flex items-center space-x-1.5 transition-colors ${
-                isActive('/check-booking') ? 'text-indigo-600' : 'text-slate-600 hover:text-slate-900'
+              className={`text-sm font-bold flex items-center space-x-1.5 transition-colors ${
+                isActive('/check-booking') ? 'text-indigo-600' : 'text-black hover:text-[#835D12]'
               }`}
             >
-              <CalendarCheck className="w-4 h-4" />
+              <CalendarCheck className="w-4 h-4 text-black" />
               <span>Track Booking</span>
             </Link>
 

@@ -94,7 +94,7 @@ export const App: React.FC = () => {
       {/* Background silk gradient */}
       <AnimatedGradient
         variant="beige"
-        speed={0.25}
+        speed={0.6}
         opacity={0.96}
         interactive={true}
         className="fixed inset-0 w-full h-full z-0 pointer-events-none"

@@ -40,7 +40,7 @@ export default function AnimatedGradientDemo() {
             <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 font-serif drop-shadow-sm">
               Animated Beige Gradient
             </h1>
-            <p className="text-base sm:text-lg text-slate-600 font-medium max-w-xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg text-black font-semibold max-w-xl mx-auto leading-relaxed">
               GPU-accelerated ambient silk background with interactive touch & pointer physics.
             </p>
           </div>
@@ -102,7 +102,7 @@ export default function AnimatedGradientDemo() {
                 className="w-full h-36 object-cover rounded-xl mb-3 group-hover:scale-[1.02] transition-transform duration-300"
               />
               <h3 className="text-slate-900 font-bold text-sm">Grand Imperial Ballroom</h3>
-              <p className="text-slate-500 text-xs mt-0.5">Capacity: 800 guests</p>
+              <p className="text-black font-semibold text-xs mt-0.5">Capacity: 800 guests</p>
             </div>
             <div className="group relative overflow-hidden rounded-2xl border border-amber-900/10 bg-white/85 backdrop-blur-md p-3 text-left transition-all hover:-translate-y-1 hover:shadow-lg">
               <img
@@ -111,7 +111,7 @@ export default function AnimatedGradientDemo() {
                 className="w-full h-36 object-cover rounded-xl mb-3 group-hover:scale-[1.02] transition-transform duration-300"
               />
               <h3 className="text-slate-900 font-bold text-sm">Royal Pavilion</h3>
-              <p className="text-slate-500 text-xs mt-0.5">Capacity: 450 guests</p>
+              <p className="text-black font-semibold text-xs mt-0.5">Capacity: 450 guests</p>
             </div>
             <div className="group relative overflow-hidden rounded-2xl border border-amber-900/10 bg-white/85 backdrop-blur-md p-3 text-left transition-all hover:-translate-y-1 hover:shadow-lg">
               <img
@@ -120,7 +120,7 @@ export default function AnimatedGradientDemo() {
                 className="w-full h-36 object-cover rounded-xl mb-3 group-hover:scale-[1.02] transition-transform duration-300"
               />
               <h3 className="text-slate-900 font-bold text-sm">Crystal Banquet Suite</h3>
-              <p className="text-slate-500 text-xs mt-0.5">Capacity: 300 guests</p>
+              <p className="text-black font-semibold text-xs mt-0.5">Capacity: 300 guests</p>
             </div>
           </div>
         </div>

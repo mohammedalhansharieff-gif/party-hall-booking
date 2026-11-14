@@ -72,14 +72,14 @@ export const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({
             disabled={isSameMonth(currentMonth, today)}
             className="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
           >
-            <ChevronLeft className="w-4 h-4 text-slate-600" />
+            <ChevronLeft className="w-4 h-4 text-black" />
           </button>
           <button
             type="button"
             onClick={nextMonth}
             className="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors"
           >
-            <ChevronRight className="w-4 h-4 text-slate-600" />
+            <ChevronRight className="w-4 h-4 text-black" />
           </button>
         </div>
       </div>
@@ -87,7 +87,7 @@ export const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({
       {/* Weekday headers */}
       <div className="grid grid-cols-7 gap-1 text-center mb-2">
         {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((d, i) => (
-          <div key={i} className="text-xs font-semibold text-slate-400 py-1">
+          <div key={i} className="text-xs font-bold text-black py-1">
             {d}
           </div>
         ))}
@@ -126,7 +126,7 @@ export const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({
         })}
       </div>
 
-      <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+      <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-black font-medium">
         <span>* Select any upcoming date to inspect available time slots</span>
       </div>
     </div>

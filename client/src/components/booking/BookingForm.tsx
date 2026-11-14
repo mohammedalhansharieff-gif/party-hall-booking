@@ -251,7 +251,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ hall, date, slot }) =>
                 <CreditCard className="w-4 h-4 text-indigo-600" />
                 <span>Instant Online Payment</span>
               </div>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-black font-medium mt-1">
                 Immediate confirmation & guaranteed slot hold via UPI, Card, or NetBanking.
               </p>
             </div>
@@ -275,7 +275,7 @@ export const BookingForm: React.FC<BookingFormProps> = ({ hall, date, slot }) =>
                 <Clock className="w-4 h-4 text-amber-600" />
                 <span>Reserve Now (Pay at Venue)</span>
               </div>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-black font-medium mt-1">
                 Holds slot with Pending status subject to venue manager approval within 24h.
               </p>
             </div>

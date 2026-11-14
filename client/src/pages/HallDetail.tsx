@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import {
   Users,
   MapPin,
@@ -7,6 +7,7 @@ import {
   Calendar,
   Clock,
   ArrowRight,
+  ArrowLeft,
   ShieldCheck,
   CheckCircle2,
 } from 'lucide-react';
@@ -96,7 +97,18 @@ export const HallDetail: React.FC = () => {
   if (!hall) return null;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+      {/* Back button */}
+      <div>
+        <Link
+          to="/halls"
+          className="inline-flex items-center space-x-2 text-sm font-bold text-black hover:text-neutral-700 transition"
+        >
+          <ArrowLeft className="w-4 h-4 text-black stroke-[2.5]" />
+          <span>Back to All Venues</span>
+        </Link>
+      </div>
+
       {/* Top Header */}
       <div className="space-y-2">
         <div className="flex items-center space-x-2 text-xs font-semibold text-indigo-600 uppercase tracking-wider">
@@ -118,26 +130,26 @@ export const HallDetail: React.FC = () => {
             <h3 className="font-serif text-xl font-bold text-slate-900 border-b border-slate-100 pb-3">
               Venue Overview
             </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm text-black leading-relaxed font-normal">
               {hall.description ||
                 'This premium venue offers state-of-the-art facilities, bespoke ambience for wedding ceremonies, engagement celebrations, birthday parties, and corporate galas.'}
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-2">
               <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
-                <span className="text-xs text-slate-400 block font-medium">Guest Capacity</span>
+                <span className="text-xs text-black block font-semibold">Guest Capacity</span>
                 <span className="text-base font-bold text-slate-900 mt-0.5 block">
                   Up to {hall.capacity.toLocaleString()} guests
                 </span>
               </div>
               <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
-                <span className="text-xs text-slate-400 block font-medium">Starting Rate</span>
+                <span className="text-xs text-black block font-semibold">Starting Rate</span>
                 <span className="text-base font-bold text-slate-900 mt-0.5 block">
                   ₹{hall.pricePerSlot.toLocaleString('en-IN')} / slot
                 </span>
               </div>
               <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-100 col-span-2 sm:col-span-1">
-                <span className="text-xs text-slate-400 block font-medium">Booking Policy</span>
+                <span className="text-xs text-black block font-semibold">Booking Policy</span>
                 <span className="text-base font-bold text-emerald-600 mt-0.5 block">
                   Guaranteed Hold
                 </span>
@@ -161,7 +173,7 @@ export const HallDetail: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="text-xs font-semibold uppercase text-slate-400 border-b border-slate-100">
+                  <tr className="text-xs font-bold uppercase text-black border-b border-slate-200">
                     <th className="pb-3">Slot Type</th>
                     <th className="pb-3">Timings</th>
                     <th className="pb-3 text-right">Rent Tariff</th>
@@ -171,7 +183,7 @@ export const HallDetail: React.FC = () => {
                   {hall.timeSlots?.map((s) => (
                     <tr key={s.id}>
                       <td className="py-3 font-semibold text-slate-800">{s.label}</td>
-                      <td className="py-3 text-slate-500">
+                      <td className="py-3 text-black font-medium">
                         {s.startTime} – {s.endTime}
                       </td>
                       <td className="py-3 text-right font-bold text-indigo-600">
@@ -196,7 +208,7 @@ export const HallDetail: React.FC = () => {
               <h2 className="font-serif text-2xl font-bold text-slate-900">
                 Check Date & Select Slot
               </h2>
-              <p className="text-xs text-slate-500 mt-1">
+              <p className="text-xs text-black font-medium mt-1">
                 Choose your event date below to see live morning, evening, and full-day openings.
               </p>
             </div>
@@ -235,7 +247,7 @@ export const HallDetail: React.FC = () => {
                 <ArrowRight className="w-5 h-5" />
               </button>
               {!selectedSlot && (
-                <p className="text-center text-xs text-slate-400 mt-2">
+                <p className="text-center text-xs text-black font-semibold mt-2">
                   Select an available slot above to continue to booking
                 </p>
               )}

@@ -67,31 +67,33 @@ const BEIGE_SHADER = `
     return v;
   }
 
-  // Sample fluid heightfield with viscous domain warping
+  // Sample fluid heightfield with heavy viscous domain warping (honey / liquid enamel / melted cream)
   float getFluidHeight(vec2 p, float t, vec2 touchPos, float aspect) {
-    // Viscous touch displacement (swirls and pushes the thick liquid outward)
+    // Sticky viscous touch displacement with rotational fluid swirl
     vec2 touchCoord = touchPos * vec2(aspect, 1.0);
     float touchDist = length(p - touchCoord);
-    float touchImpulse = exp(-touchDist * 3.8);
-    p += (p - touchCoord) * touchImpulse * 0.28;
+    float touchImpulse = exp(-touchDist * 3.0);
+    vec2 touchDir = p - touchCoord;
+    vec2 touchSwirl = vec2(-touchDir.y, touchDir.x);
+    p += (touchDir * 0.35 + touchSwirl * 0.25) * touchImpulse;
 
-    // Heavy multi-stage recursive domain warping (honey / molten wax folds)
+    // Heavy multi-stage recursive domain warping (thick syrup folding onto itself)
     vec2 q = vec2(
-      fbm(p * 0.95 + vec2(0.0, -t * 0.22)),
-      fbm(p * 0.95 + vec2(t * 0.18, -t * 0.28))
+      fbm(p * 0.75 + vec2(0.0, -t * 0.35)),
+      fbm(p * 0.75 + vec2(t * 0.30, -t * 0.40))
     );
 
     vec2 r = vec2(
-      fbm(p * 1.15 + 2.8 * q + vec2(1.6, -t * 0.38)),
-      fbm(p * 1.15 + 2.8 * q + vec2(7.2, -t * 0.32))
+      fbm(p * 0.90 + 3.6 * q + vec2(1.8, -t * 0.48)),
+      fbm(p * 0.90 + 3.6 * q + vec2(8.4, -t * 0.42))
     );
 
     vec2 s = vec2(
-      fbm(p * 0.8 + 2.2 * r + vec2(-t * 0.25, 2.1)),
-      fbm(p * 0.8 + 2.2 * r + vec2(3.4, -t * 0.2))
+      fbm(p * 0.65 + 2.8 * r + vec2(-t * 0.36, 2.5)),
+      fbm(p * 0.65 + 2.8 * r + vec2(4.2, -t * 0.32))
     );
 
-    return fbm(p * 0.75 + 1.9 * s);
+    return fbm(p * 0.60 + 2.4 * s);
   }
 
   void main() {
@@ -99,44 +101,49 @@ const BEIGE_SHADER = `
     float aspect = u_resolution.x / u_resolution.y;
     uv.x *= aspect;
 
-    // Slower, heavier viscous motion rate
-    float t = u_time * 0.18;
+    // Smooth, gentle viscous flow rate
+    float t = u_time * 0.19;
 
     float f = getFluidHeight(uv, t, u_touch, aspect);
 
-    // Normal approximation for thick 3D liquid surface curvature and sheen
-    float eps = 0.012;
+    // Steep normal approximation for thick 3D liquid meniscus & bulbous ridges
+    float eps = 0.010;
     float fRight = getFluidHeight(uv + vec2(eps, 0.0), t, u_touch, aspect);
     float fUp    = getFluidHeight(uv + vec2(0.0, eps), t, u_touch, aspect);
-    vec3 normal = normalize(vec3(-(fRight - f) * 4.5, -(fUp - f) * 4.5, 1.0));
+    vec3 normal = normalize(vec3(-(fRight - f) * 7.5, -(fUp - f) * 7.5, 1.0));
 
-    // Directional light from top-left creating soft volumetric highlights
+    // Directional light creating rich 3D highlights on fluid crests
     vec3 lightDir = normalize(vec3(0.4, 0.7, 0.9));
     float diff = clamp(dot(normal, lightDir), 0.0, 1.0);
-    float spec = pow(clamp(dot(reflect(-lightDir, normal), vec3(0.0, 0.0, 1.0)), 0.0, 1.0), 22.0);
+    
+    // Dual-lobe viscous wet specular sheen (sharp glossy crest + soft velvety coat)
+    float specReflect = clamp(dot(reflect(-lightDir, normal), vec3(0.0, 0.0, 1.0)), 0.0, 1.0);
+    float specTight = pow(specReflect, 32.0);
+    float specBroad = pow(specReflect, 10.0);
+    float spec = specTight * 0.32 + specBroad * 0.16;
 
-    // Saturated, rich viscous beige palette with amber & caramel depth
-    vec3 shadowBronze  = vec3(0.48, 0.32, 0.14);   // Deep viscous shadow crevice (#7A5224)
-    vec3 toffeeCaramel  = vec3(0.66, 0.48, 0.24);   // Roasted toffee midtone (#A87A3D)
-    vec3 goldenAmber    = vec3(0.82, 0.64, 0.35);   // Rich honey/amber fluid (#D1A359)
-    vec3 warmSandBeige  = vec3(0.91, 0.82, 0.66);   // Warm beige crest (#E8D1A8)
-    vec3 creamyIvory    = vec3(0.97, 0.93, 0.84);   // Liquid cream highlight (#F7EDD6)
-    vec3 glossSheen     = vec3(1.00, 0.98, 0.92);   // Specular glossy reflection
+    // Elegant, soothing true viscous beige palette (natural linen, warm sand, oatmeal, and pearl ivory)
+    vec3 softBeigeShadow = vec3(0.82, 0.77, 0.70);   // Deep viscous beige fold (#D1C4B2)
+    vec3 warmOatmeal     = vec3(0.88, 0.84, 0.78);   // Smooth linen/oatmeal midtone (#E0D6C7)
+    vec3 goldenBeige     = vec3(0.93, 0.89, 0.83);   // Soft champagne beige (#EDE3D4)
+    vec3 creamyIvory     = vec3(0.96, 0.93, 0.88);   // Liquid silk cream (#F5EEE0)
+    vec3 pearlHighlight  = vec3(0.98, 0.96, 0.92);   // Bright pearl crest (#FAF5EB)
+    vec3 glossSheen      = vec3(1.00, 0.99, 0.96);   // Wet specular gloss
 
-    // Deep viscous wave layering with smooth bulbous folds
-    float w1 = smoothstep(0.12, 0.80, f);
-    float w2 = smoothstep(0.28, 0.74, f + 0.22 * sin(uv.y * 2.8 + t * 1.1));
-    float w3 = smoothstep(0.52, 0.88, f);
-    float shadow = smoothstep(0.50, 0.10, f);
+    // Thick viscous fluid wave layering with pronounced bulbous folds
+    float w1 = smoothstep(0.10, 0.75, f);
+    float w2 = smoothstep(0.25, 0.70, f + 0.28 * sin(uv.y * 2.2 + t * 0.9));
+    float w3 = smoothstep(0.48, 0.85, f);
+    float shadow = smoothstep(0.55, 0.08, f);
 
-    vec3 col = mix(toffeeCaramel, warmSandBeige, w1);
-    col = mix(col, shadowBronze, shadow * 0.58);
-    col = mix(col, goldenAmber, w2 * 0.65);
-    col = mix(col, creamyIvory, w3 * 0.45);
+    vec3 col = mix(warmOatmeal, goldenBeige, w1);
+    col = mix(col, softBeigeShadow, shadow * 0.50);
+    col = mix(col, creamyIvory, w2 * 0.60);
+    col = mix(col, pearlHighlight, w3 * 0.48);
 
     // Apply volumetric lighting and viscous liquid surface gloss
-    col *= (0.75 + diff * 0.38);
-    col += glossSheen * spec * 0.38;
+    col *= (0.91 + diff * 0.15);
+    col += glossSheen * spec;
 
     gl_FragColor = vec4(col, 1.0);
   }
