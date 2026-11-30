@@ -10,6 +10,8 @@ import {
   ArrowLeft,
   ShieldCheck,
   CheckCircle2,
+  ExternalLink,
+  Navigation,
 } from 'lucide-react';
 import { getHallById } from '../api/halls.api';
 import { getAvailability } from '../api/availability.api';
@@ -154,6 +156,32 @@ export const HallDetail: React.FC = () => {
                   Guaranteed Hold
                 </span>
               </div>
+            </div>
+
+            {/* Place of Location with Google Maps Direct Link */}
+            <div className="mt-3 bg-gradient-to-r from-amber-50/80 via-white to-amber-50/50 p-4 rounded-xl border border-amber-200/80 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div className="space-y-1">
+                <div className="flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-[#A17619]">
+                  <Navigation className="w-3.5 h-3.5 text-[#A17619]" />
+                  <span>Place of Location</span>
+                </div>
+                <p className="text-sm font-semibold text-slate-900 flex items-center space-x-1.5">
+                  <MapPin className="w-4 h-4 text-[#A17619] shrink-0" />
+                  <span>{hall.location || 'Victoria Boulevard, Central City'}</span>
+                </p>
+              </div>
+
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                  `${hall.name}, ${hall.location || 'Central City'}`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center space-x-2 px-4 py-2 bg-slate-900 hover:bg-[#A17619] text-white rounded-lg text-xs font-semibold shadow-sm transition-all duration-200 group/loc shrink-0"
+              >
+                <span>View on Google Maps</span>
+                <ExternalLink className="w-3.5 h-3.5 group-hover/loc:translate-x-0.5 group-hover/loc:-translate-y-0.5 transition-transform" />
+              </a>
             </div>
           </div>
 
