@@ -9,9 +9,9 @@ interface HallCardProps {
 }
 
 export const HallCard: React.FC<HallCardProps> = ({ hall }) => {
-  const displayImage =
-    hall.images?.[0] ||
+  const fallbackImage =
     'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80';
+  const displayImage = hall.images?.[0] || fallbackImage;
 
   return (
     <div className="group bg-[#FCFAF7] rounded-2xl border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-[#E7CA70]/80 transition-all duration-300 overflow-hidden flex flex-col h-full hover:-translate-y-1">
@@ -22,6 +22,12 @@ export const HallCard: React.FC<HallCardProps> = ({ hall }) => {
           alt={hall.name}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
+          onError={(e) => {
+            const target = e.currentTarget;
+            if (target.src !== fallbackImage) {
+              target.src = fallbackImage;
+            }
+          }}
         />
         <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-md px-3 py-1 rounded-full text-xs font-bold text-slate-800 shadow-sm flex items-center space-x-1.5 border border-slate-200/60">
           <Users className="w-3.5 h-3.5 text-[#A17619]" />

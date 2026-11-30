@@ -180,7 +180,10 @@ export const HallDetail: React.FC = () => {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
-                  {hall.timeSlots?.map((s) => (
+                  {([...(hall.timeSlots || [])].sort((a, b) => {
+                    const order: Record<string, number> = { morning: 1, evening: 2, 'full day': 3, fullday: 3 };
+                    return (order[a.label?.toLowerCase()?.trim()] ?? 99) - (order[b.label?.toLowerCase()?.trim()] ?? 99);
+                  })).map((s) => (
                     <tr key={s.id}>
                       <td className="py-3 font-semibold text-slate-800">{s.label}</td>
                       <td className="py-3 text-black font-medium">

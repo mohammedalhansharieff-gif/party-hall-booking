@@ -2,7 +2,7 @@
 
 A full-stack, production-ready web application for party and wedding hall reservations, real-time slot availability checking, race-condition protected online booking, and venue administration.
 
-Built following the specification from [`hall-booking-system-plan.md`](file:///C:/Users/abdur/Downloads/hall-booking-system-plan.md).
+Built as a modern, high-performance venue reservation and management platform.
 
 ---
 

@@ -43,6 +43,14 @@ export const getSlotAvailability = async (hallId: number, dateStr: string) => {
   const isFullDayBooked = bookedSlotLabels.has('full day');
 
   // Check which slot IDs are directly or overlappingly booked
+  const SLOT_ORDER: Record<string, number> = {
+    morning: 1,
+    evening: 2,
+    'full day': 3,
+    fullday: 3,
+  };
+  const getSlotOrder = (label: string) => SLOT_ORDER[label.toLowerCase().trim()] ?? 99;
+
   const slots = hallSlots.map((hs) => {
     const slotLabel = hs.timeSlot.label.toLowerCase();
     let isAvailable = true;
@@ -69,7 +77,7 @@ export const getSlotAvailability = async (hallId: number, dateStr: string) => {
       available: isAvailable,
       status: isAvailable ? 'AVAILABLE' : (bookingStatus || 'BOOKED'),
     };
-  });
+  }).sort((a, b) => getSlotOrder(a.label) - getSlotOrder(b.label));
 
   return {
     date: dateStr,

@@ -31,9 +31,18 @@ export const SlotSelector: React.FC<SlotSelectorProps> = ({
     );
   }
 
+  const SLOT_ORDER: Record<string, number> = {
+    morning: 1,
+    evening: 2,
+    'full day': 3,
+    fullday: 3,
+  };
+  const getSlotOrder = (label: string) => SLOT_ORDER[label?.toLowerCase()?.trim()] ?? 99;
+  const sortedSlots = [...slots].sort((a, b) => getSlotOrder(a.label) - getSlotOrder(b.label));
+
   return (
     <div className="space-y-3">
-      {slots.map((slot) => {
+      {sortedSlots.map((slot) => {
         const isSelected = selectedSlot?.id === slot.id;
         const isAvailable = slot.available;
 

@@ -19,6 +19,12 @@ export const HallGallery: React.FC<HallGalleryProps> = ({ images, hallName }) =>
           src={imgList[activeIdx] || fallbackImage}
           alt={`${hallName} view ${activeIdx + 1}`}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          onError={(e) => {
+            const target = e.currentTarget;
+            if (target.src !== fallbackImage) {
+              target.src = fallbackImage;
+            }
+          }}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60"></div>
         <div className="absolute bottom-4 left-4 text-white text-xs font-semibold px-2.5 py-1 rounded bg-black/40 backdrop-blur-sm">

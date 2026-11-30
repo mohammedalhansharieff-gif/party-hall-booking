@@ -16,17 +16,25 @@ export const formatHall = (hall: any) => {
     amenities = [];
   }
 
+  const SLOT_ORDER: Record<string, number> = {
+    morning: 1,
+    evening: 2,
+    'full day': 3,
+    fullday: 3,
+  };
+  const getSlotOrder = (label: string) => SLOT_ORDER[label?.toLowerCase()?.trim()] ?? 99;
+
   return {
     ...hall,
     images,
     amenities,
-    timeSlots: hall.timeSlots?.map((hts: any) => ({
+    timeSlots: (hall.timeSlots?.map((hts: any) => ({
       id: hts.timeSlot.id,
       label: hts.timeSlot.label,
       startTime: hts.timeSlot.startTime,
       endTime: hts.timeSlot.endTime,
       price: hts.price ?? hall.pricePerSlot ?? hts.timeSlot.defaultPrice,
-    })) || [],
+    })) || []).sort((a: any, b: any) => getSlotOrder(a.label) - getSlotOrder(b.label)),
   };
 };
 
