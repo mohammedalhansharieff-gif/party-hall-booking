@@ -25,16 +25,16 @@ export const createPaymentOrder = async ({ amount, receipt }: CreateOrderParams)
 
     if (!response.ok) {
       const errText = await response.text();
-      throw new Error(`Razorpay Order creation failed: ${errText}`);
+      console.warn(`Razorpay Order creation failed (${response.status}), falling back to mock order:`, errText);
+    } else {
+      const data = await response.json();
+      return {
+        orderId: data.id,
+        amount: data.amount,
+        currency: data.currency,
+        isMock: false,
+      };
     }
-
-    const data = await response.json();
-    return {
-      orderId: data.id,
-      amount: data.amount,
-      currency: data.currency,
-      isMock: false,
-    };
   }
 
   // Fallback to development mock order

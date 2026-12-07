@@ -149,6 +149,201 @@ async function main() {
       ]),
       isActive: true,
     },
+    {
+      name: 'Palace Grounds - Gayatri Vihar',
+      description:
+        'A regal heritage wedding and grand event venue inside Bangalore Palace Grounds, featuring expansive royal lawns, grand mandap setups, and massive banquet spaces for lavish weddings and receptions.',
+      capacity: 1500,
+      location: 'Palace Road, Vasanth Nagar, Bengaluru',
+      pricePerSlot: 75000,
+      images: JSON.stringify([
+        'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80',
+      ]),
+      amenities: JSON.stringify([
+        'Royal Courtyard & Heritage Lawn',
+        'Central Air Conditioning',
+        'Bridal & Groom Luxury Suites',
+        'Valet Parking (500+ cars)',
+        'In-house Catering & Live Counters',
+        'Full Power Backup',
+      ]),
+      isActive: true,
+    },
+    {
+      name: 'TempleTree Leisure',
+      description:
+        'A serene, nature-inspired luxury wedding and party venue in Bellandur with lush greenery, open-air courtyard, and modern indoor banquet facilities. Ideal for weddings, sangeet nights, and private parties.',
+      capacity: 500,
+      location: 'Bellandur, Outer Ring Road, Bengaluru',
+      pricePerSlot: 45000,
+      images: JSON.stringify([
+        'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1200&q=80',
+      ]),
+      amenities: JSON.stringify([
+        'Open-Air Courtyard & Lawn',
+        'Pro DJ Booth & Sound System',
+        'AC Banquet Hall',
+        'Ambient Fairy Lights',
+        'Valet Parking',
+        'Bridal Dressing Suite',
+      ]),
+      isActive: true,
+    },
+    {
+      name: 'The Tamarind Tree',
+      description:
+        'An iconic heritage-style luxury venue in South Bangalore surrounded by centuries-old tamarind trees, antique pillars, and a tranquil pond. Perfect for intimate weddings, receptions, and celebratory gatherings.',
+      capacity: 600,
+      location: 'Avalahalli, JP Nagar 9th Phase, Bengaluru',
+      pricePerSlot: 55000,
+      images: JSON.stringify([
+        'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=80',
+      ]),
+      amenities: JSON.stringify([
+        'Heritage Courtyard & Pond',
+        'Floral Stage & Mandap Decor',
+        '2 VIP Dressing Rooms',
+        'Dedicated Buffet & Dining Area',
+        'Ample Parking (200 cars)',
+        'Backup Generator',
+      ]),
+      isActive: true,
+    },
+    {
+      name: 'The Leela Palace Ballroom',
+      description:
+        'An opulent royal ballroom inspired by Mysore Palace architecture, featuring gold-leaf domes, crystal chandeliers, and lush gardens. Ideal for grand weddings, receptions, and luxury galas.',
+      capacity: 750,
+      location: 'HAL Old Airport Road, Kodihalli, Bengaluru',
+      pricePerSlot: 95000,
+      images: JSON.stringify([
+        'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1544078751-58fee2d8a03b?auto=format&fit=crop&w=1200&q=80',
+      ]),
+      amenities: JSON.stringify([
+        'Royal Ballroom & Garden',
+        'Central Air Conditioning',
+        'Luxury Bridal Suite',
+        'Valet Parking (300+ cars)',
+        '5-Star In-house Catering',
+        'Full Power Backup',
+      ]),
+      isActive: true,
+    },
+    {
+      name: 'ITC Windsor - Raj Pavilion',
+      description:
+        'A classic Regency-style luxury venue in central Bangalore with Victorian glasshouse charm, manicured lawns, and timeless elegance for weddings, engagements, and milestone celebrations.',
+      capacity: 500,
+      location: 'Golf Course Road, Sankey Road, Bengaluru',
+      pricePerSlot: 80000,
+      images: JSON.stringify([
+        'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1200&q=80',
+      ]),
+      amenities: JSON.stringify([
+        'Victorian Glasshouse & Lawn',
+        'Central AC',
+        'Dedicated Buffet & Bar Area',
+        'Valet Parking',
+        'VIP Green Rooms',
+        'Backup Generator',
+      ]),
+      isActive: true,
+    },
+    {
+      name: 'Taj West End - Prince of Wales Lawn',
+      description:
+        'Set amidst 20 acres of heritage gardens in the heart of Bangalore, this iconic outdoor-indoor venue is renowned for royal weddings, sangeet nights, and grand receptions.',
+      capacity: 900,
+      location: 'Race Course Road, High Grounds, Bengaluru',
+      pricePerSlot: 90000,
+      images: JSON.stringify([
+        'https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1200&q=80',
+      ]),
+      amenities: JSON.stringify([
+        '20-Acre Heritage Gardens',
+        'Grand Mandap & Stage Space',
+        'Luxury Bridal & Groom Suites',
+        'Valet Parking (400 cars)',
+        'In-house Gourmet Catering',
+      ]),
+      isActive: true,
+    },
+    {
+      name: 'Sheraton Grand - Brigade Gateway Ballroom',
+      description:
+        'A contemporary pillarless grand ballroom overlooking Orion Mall lakefront, perfect for modern weddings, corporate galas, cocktail parties, and receptions.',
+      capacity: 700,
+      location: 'Brigade Gateway, Rajajinagar, Bengaluru',
+      pricePerSlot: 65000,
+      images: JSON.stringify([
+        'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=1200&q=80',
+      ]),
+      amenities: JSON.stringify([
+        'Pillarless Grand Ballroom',
+        'LED Wall & AV Setup',
+        'Central Air Conditioning',
+        'Valet Parking',
+        'Pre-function Foyer Area',
+      ]),
+      isActive: true,
+    },
+    {
+      name: 'Jade 735',
+      description:
+        'A serene luxury retreat in North Bangalore featuring poolside decks, lush lawns, and minimalist architecture. Popular for intimate weddings, mehendi functions, and private parties.',
+      capacity: 400,
+      location: 'Yelahanka New Town, Bengaluru',
+      pricePerSlot: 50000,
+      images: JSON.stringify([
+        'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1525268771113-32d9e9021a97?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1200&q=80',
+      ]),
+      amenities: JSON.stringify([
+        'Poolside Party Deck',
+        'Manicured Garden Lawn',
+        'Sound & DJ Setup',
+        'Private Suites',
+        'Ample Parking',
+      ]),
+      isActive: true,
+    },
+    {
+      name: 'Miraya Greens',
+      description:
+        'A spacious eco-luxury wedding and banquet destination on Bannerghatta Road with sprawling green lawns and a grand AC convention hall for weddings and receptions.',
+      capacity: 1100,
+      location: 'Bannerghatta Road, Gottigere, Bengaluru',
+      pricePerSlot: 60000,
+      images: JSON.stringify([
+        'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1200&q=80',
+        'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80',
+      ]),
+      amenities: JSON.stringify([
+        'Sprawling Green Lawn + AC Hall',
+        'Floral Mandap & Stage',
+        '2 VIP Dressing Rooms',
+        'Dedicated Dining Area',
+        'Parking (300+ cars)',
+        'Backup Generator',
+      ]),
+      isActive: true,
+    },
   ];
 
   for (const hallData of hallsData) {

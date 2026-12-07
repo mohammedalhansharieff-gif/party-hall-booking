@@ -27,7 +27,21 @@ export const Home: React.FC = () => {
     const fetchHalls = async () => {
       try {
         const halls = await getHalls();
-        setFeaturedHalls(halls.slice(0, 3));
+        const topNames = [
+          'Taj West End - Prince of Wales Lawn',
+          'ITC Windsor - Raj Pavilion',
+          'Palace Grounds - Gayatri Vihar',
+        ];
+        const bestHalls = topNames
+          .map((name) => halls.find((h) => h.name === name))
+          .filter((h): h is Hall => Boolean(h));
+        if (bestHalls.length === 3) {
+          setFeaturedHalls(bestHalls);
+        } else {
+          setFeaturedHalls(
+            [...halls].sort((a, b) => b.pricePerSlot - a.pricePerSlot).slice(0, 3)
+          );
+        }
       } catch (err) {
         console.error('Failed to load featured halls', err);
       } finally {
