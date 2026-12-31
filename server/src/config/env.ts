@@ -1,4 +1,9 @@
 import dotenv from 'dotenv';
+import path from 'path';
+
+// Load .env.local first (Neon CLI env vars), then server/.env as fallback (never overrides host env vars)
+dotenv.config({ path: path.resolve(process.cwd(), '../.env.local') });
+dotenv.config({ path: path.resolve(process.cwd(), '.env.local') });
 dotenv.config();
 
 export const ENV = {

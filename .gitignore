@@ -6,3 +6,5 @@ uploads/*
 *.log
 *.db
 *.db-journal
+.neon
+.env.local
