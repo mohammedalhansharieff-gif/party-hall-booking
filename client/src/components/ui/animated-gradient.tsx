@@ -451,28 +451,29 @@ export function AnimatedGradient({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    // Skip heavy 84-octave WebGL shader on mobile / touch / reduced-motion devices
-    const isLowPowerOrMobile =
-      window.innerWidth < 768 ||
-      window.matchMedia("(pointer: coarse)").matches ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (isLowPowerOrMobile) {
+    const isReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (isReducedMotion) {
       canvas.style.display = "none";
       return;
     }
+
+    const isMobile =
+      window.innerWidth < 768 || window.matchMedia("(pointer: coarse)").matches;
 
     const gl = canvas.getContext("webgl", {
       antialias: false,
       alpha: true,
       preserveDrawingBuffer: false,
-      powerPreference: "low-power",
+      powerPreference: isMobile ? "low-power" : "default",
     });
     if (!gl) return;
 
     const resize = () => {
-      // Cap DPR to 1.0 for smooth fluid rendering with 4x less GPU load
-      canvas.width = canvas.clientWidth;
-      canvas.height = canvas.clientHeight;
+      // Exact same viscous WebGL shader on both desktop & mobile:
+      // Render at 0.32x internal resolution on mobile (~10x faster, identical creamy 3D silk look when stretched!)
+      const scale = isMobile ? 0.32 : 1.0;
+      canvas.width = Math.max(120, Math.round(canvas.clientWidth * scale));
+      canvas.height = Math.max(120, Math.round(canvas.clientHeight * scale));
       gl.viewport(0, 0, canvas.width, canvas.height);
     };
 
@@ -664,14 +665,6 @@ export function AnimatedGradient({
           : undefined
       }
     >
-      {/* Silky GPU-only moving viscous beige layers (visible on mobile at 60/120fps, 0% WebGL cost) */}
-      {isBeige && (
-        <div className="md:hidden absolute inset-0 overflow-hidden pointer-events-none" style={{ opacity }}>
-          <div className="viscous-blob viscous-blob-1" />
-          <div className="viscous-blob viscous-blob-2" />
-          <div className="viscous-blob viscous-blob-3" />
-        </div>
-      )}
       <canvas
         ref={canvasRef}
         className="absolute inset-0 h-full w-full pointer-events-none"
