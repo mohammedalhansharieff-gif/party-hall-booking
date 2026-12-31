@@ -330,12 +330,15 @@ export const getAdminBookings = async (filters: {
   }
 
   if (filters.search) {
-    where.OR = [
-      { bookingRef: { contains: filters.search } },
-      { customerName: { contains: filters.search } },
-      { customerEmail: { contains: filters.search } },
-      { customerPhone: { contains: filters.search } },
-    ];
+    const q = filters.search.trim();
+    if (q) {
+      where.OR = [
+        { bookingRef: { contains: q, mode: 'insensitive' } },
+        { customerName: { contains: q, mode: 'insensitive' } },
+        { customerEmail: { contains: q, mode: 'insensitive' } },
+        { customerPhone: { contains: q, mode: 'insensitive' } },
+      ];
+    }
   }
 
   const bookings = await prisma.booking.findMany({

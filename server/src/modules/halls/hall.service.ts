@@ -51,11 +51,14 @@ export const getHalls = async (filters: {
   }
 
   if (filters.search) {
-    where.OR = [
-      { name: { contains: filters.search } },
-      { location: { contains: filters.search } },
-      { description: { contains: filters.search } },
-    ];
+    const q = filters.search.trim();
+    if (q) {
+      where.OR = [
+        { name: { contains: q, mode: 'insensitive' } },
+        { location: { contains: q, mode: 'insensitive' } },
+        { description: { contains: q, mode: 'insensitive' } },
+      ];
+    }
   }
 
   if (filters.minCapacity) {
