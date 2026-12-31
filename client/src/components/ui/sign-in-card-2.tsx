@@ -99,6 +99,7 @@ export function Component() {
   const rotateY = useTransform(mouseX, [-300, 300], [-10, 10]);
 
   const handleMouseMove = (e: React.MouseEvent) => {
+    if (typeof window !== 'undefined' && !window.matchMedia('(pointer: fine)').matches) return;
     const rect = e.currentTarget.getBoundingClientRect();
     mouseX.set(e.clientX - rect.left - rect.width / 2);
     mouseY.set(e.clientY - rect.top - rect.height / 2);
@@ -295,9 +296,9 @@ export function Component() {
       />
 
       {/* Top radial gold glow */}
-      <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-[120vh] h-[60vh] rounded-b-[50%] bg-[#E7CA70]/20 blur-[80px]" />
+      <div className="hidden md:block absolute top-0 left-1/2 transform -translate-x-1/2 w-[120vh] h-[60vh] rounded-b-[50%] bg-[#E7CA70]/20 blur-[80px]" />
       <motion.div 
-        className="absolute top-0 left-1/2 transform -translate-x-1/2 w-[100vh] h-[60vh] rounded-b-full bg-[#C39626]/20 blur-[60px]"
+        className="hidden md:block absolute top-0 left-1/2 transform -translate-x-1/2 w-[100vh] h-[60vh] rounded-b-full bg-[#C39626]/20 blur-[60px]"
         animate={{ 
           opacity: [0.15, 0.35, 0.15],
           scale: [0.98, 1.02, 0.98]
@@ -309,7 +310,7 @@ export function Component() {
         }}
       />
       <motion.div 
-        className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-[90vh] h-[90vh] rounded-t-full bg-[#A17619]/20 blur-[60px]"
+        className="hidden md:block absolute bottom-0 left-1/2 transform -translate-x-1/2 w-[90vh] h-[90vh] rounded-t-full bg-[#A17619]/20 blur-[60px]"
         animate={{ 
           opacity: [0.25, 0.45, 0.25],
           scale: [1, 1.1, 1]
@@ -323,8 +324,8 @@ export function Component() {
       />
 
       {/* Animated glow spots */}
-      <div className="absolute left-1/4 top-1/4 w-96 h-96 bg-[#FAF7F2]/5 rounded-full blur-[100px] animate-pulse opacity-40" />
-      <div className="absolute right-1/4 bottom-1/4 w-96 h-96 bg-[#C39626]/10 rounded-full blur-[100px] animate-pulse delay-1000 opacity-40" />
+      <div className="hidden md:block absolute left-1/4 top-1/4 w-96 h-96 bg-[#FAF7F2]/5 rounded-full blur-[100px] animate-pulse opacity-40" />
+      <div className="hidden md:block absolute right-1/4 bottom-1/4 w-96 h-96 bg-[#C39626]/10 rounded-full blur-[100px] animate-pulse delay-1000 opacity-40" />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}

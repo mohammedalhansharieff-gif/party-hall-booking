@@ -451,17 +451,28 @@ export function AnimatedGradient({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    // Skip heavy 84-octave WebGL shader on mobile / touch / reduced-motion devices
+    const isLowPowerOrMobile =
+      window.innerWidth < 768 ||
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (isLowPowerOrMobile) {
+      canvas.style.display = "none";
+      return;
+    }
+
     const gl = canvas.getContext("webgl", {
       antialias: false,
       alpha: true,
       preserveDrawingBuffer: false,
+      powerPreference: "low-power",
     });
     if (!gl) return;
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = canvas.clientWidth * dpr;
-      canvas.height = canvas.clientHeight * dpr;
+      // Cap DPR to 1.0 for smooth fluid rendering with 4x less GPU load
+      canvas.width = canvas.clientWidth;
+      canvas.height = canvas.clientHeight;
       gl.viewport(0, 0, canvas.width, canvas.height);
     };
 
@@ -564,10 +575,23 @@ export function AnimatedGradient({
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("touchmove", handleTouchMove, { passive: true });
 
+    let isVisible = !document.hidden;
+    const handleVisibilityChange = () => {
+      isVisible = !document.hidden;
+      if (isVisible) {
+        lastTimestamp = performance.now();
+        animationRef.current = requestAnimationFrame(render);
+      } else if (animationRef.current) {
+        cancelAnimationFrame(animationRef.current);
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
     let accumulatedTime = 0;
     let lastTimestamp = performance.now();
 
     const render = () => {
+      if (!isVisible) return;
       const now = performance.now();
       const delta = (now - lastTimestamp) / 1000;
       lastTimestamp = now;
@@ -608,6 +632,7 @@ export function AnimatedGradient({
     render();
 
     return () => {
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("touchmove", handleTouchMove);
@@ -628,6 +653,14 @@ export function AnimatedGradient({
         "relative overflow-hidden bg-[#FAF7F2] touch-auto",
         className,
       )}
+      style={
+        variant === "beige"
+          ? {
+              backgroundImage:
+                "radial-gradient(ellipse at 15% 15%, rgba(250, 245, 235, 0.95) 0%, transparent 55%), radial-gradient(ellipse at 85% 25%, rgba(224, 214, 199, 0.85) 0%, transparent 55%), radial-gradient(ellipse at 50% 85%, rgba(209, 196, 178, 0.7) 0%, transparent 60%), linear-gradient(135deg, #F5EEE0 0%, #EDE3D4 45%, #E0D6C7 100%)",
+            }
+          : undefined
+      }
     >
       <canvas
         ref={canvasRef}
