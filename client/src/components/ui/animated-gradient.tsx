@@ -469,11 +469,10 @@ export function AnimatedGradient({
     if (!gl) return;
 
     const resize = () => {
-      // Exact same viscous WebGL shader on both desktop & mobile:
-      // 0.55x internal resolution on mobile gives crisp silk folds with ~3.3x less GPU load
-      const scale = isMobile ? 0.55 : 1.0;
-      canvas.width = Math.max(240, Math.round(canvas.clientWidth * scale));
-      canvas.height = Math.max(240, Math.round(canvas.clientHeight * scale));
+      // Crisp 0.65x resolution on mobile (no blur!), native 1.0x on desktop
+      const scale = isMobile ? 0.65 : 1.0;
+      canvas.width = Math.max(260, Math.round(canvas.clientWidth * scale));
+      canvas.height = Math.max(260, Math.round(canvas.clientHeight * scale));
       gl.viewport(0, 0, canvas.width, canvas.height);
     };
 
@@ -590,11 +589,19 @@ export function AnimatedGradient({
 
     let accumulatedTime = 0;
     let lastTimestamp = performance.now();
+    // Cap shader redraw to ~60fps on mobile so 120Hz UI scrolling stays locked at 120Hz
+    const minFrameMs = isMobile ? 16 : 0;
 
     const render = () => {
       if (!isVisible) return;
       const now = performance.now();
-      const delta = (now - lastTimestamp) / 1000;
+      const elapsedMs = now - lastTimestamp;
+      if (minFrameMs > 0 && elapsedMs < minFrameMs) {
+        animationRef.current = requestAnimationFrame(render);
+        return;
+      }
+      // Clamp delta so 60Hz, 120Hz, and background resumes never jump
+      const delta = Math.min(elapsedMs / 1000, 0.05);
       lastTimestamp = now;
 
       // Smooth touch interpolation
