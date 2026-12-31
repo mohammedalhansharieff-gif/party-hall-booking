@@ -470,10 +470,10 @@ export function AnimatedGradient({
 
     const resize = () => {
       // Exact same viscous WebGL shader on both desktop & mobile:
-      // Render at 0.32x internal resolution on mobile (~10x faster, identical creamy 3D silk look when stretched!)
-      const scale = isMobile ? 0.32 : 1.0;
-      canvas.width = Math.max(120, Math.round(canvas.clientWidth * scale));
-      canvas.height = Math.max(120, Math.round(canvas.clientHeight * scale));
+      // 0.55x internal resolution on mobile gives crisp silk folds with ~3.3x less GPU load
+      const scale = isMobile ? 0.55 : 1.0;
+      canvas.width = Math.max(240, Math.round(canvas.clientWidth * scale));
+      canvas.height = Math.max(240, Math.round(canvas.clientHeight * scale));
       gl.viewport(0, 0, canvas.width, canvas.height);
     };
 
