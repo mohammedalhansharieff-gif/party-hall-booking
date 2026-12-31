@@ -59,6 +59,11 @@ export const sendEmailJsOtp = async (
       expiry: '5 minutes',
       expires_in: '5 minutes',
       validity: '5 minutes',
+      time: new Date(Date.now() + 5 * 60 * 1000).toLocaleTimeString('en-IN', {
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: 'Asia/Kolkata',
+      }) + ' IST',
 
       // Brand and contact metadata
       from_name: 'GrandVenues Reservations',
