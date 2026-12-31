@@ -48,8 +48,8 @@ export function Component() {
   const [isSignUp, setIsSignUp] = useState(location.pathname === '/signup');
   const [showPassword, setShowPassword] = useState(false);
   const [name, setName] = useState("");
-  const [email, setEmail] = useState(isSignUp ? "" : "admin@hallbooking.com");
-  const [password, setPassword] = useState(isSignUp ? "" : "admin123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
   const [countdown, setCountdown] = useState(30);
@@ -120,8 +120,8 @@ export function Component() {
       setPassword("");
       setConfirmPassword("");
     } else {
-      setEmail("admin@hallbooking.com");
-      setPassword("admin123");
+      setEmail("");
+      setPassword("");
     }
   };
 
@@ -602,26 +602,6 @@ export function Component() {
                     </motion.div>
 
                     {/* Default Admin Fill (Only in Sign In mode) */}
-                    {!isSignUp && (
-                      <div className="bg-amber-950/40 border border-[#E7CA70]/20 rounded-xl p-2.5 text-[11px] text-[#E7CA70]/90 space-y-0.5">
-                        <div className="flex items-center justify-between">
-                          <span className="font-semibold text-white">Default Admin:</span>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setEmail('admin@hallbooking.com');
-                              setPassword('admin123');
-                              toast.success('Default credentials filled');
-                            }}
-                            className="text-[10px] text-amber-300 hover:text-white underline cursor-pointer"
-                          >
-                            Fill Admin
-                          </button>
-                        </div>
-                        <p className="text-white/70">admin@hallbooking.com • admin123</p>
-                      </div>
-                    )}
-
                     {/* Remember me & Forgot password */}
                     {!isSignUp && (
                       <div className="flex items-center justify-between pt-0.5">
@@ -698,7 +678,7 @@ export function Component() {
                                 </>
                               ) : (
                                 <>
-                                  <span>{email.toLowerCase().trim() === 'admin@hallbooking.com' ? 'Sign In as Admin' : 'Send 6-Digit OTP'}</span>
+                                  <span>Sign In</span>
                                   <ArrowRight className="w-4 h-4 group-hover/button:translate-x-1 transition-transform duration-300" />
                                 </>
                               )}

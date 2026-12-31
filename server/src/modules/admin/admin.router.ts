@@ -22,7 +22,7 @@ import {
   handleVerifyOtp,
   handleResendOtp,
 } from './admin.controller';
-import { authenticateAdmin } from '../../middleware/auth.middleware';
+import { authenticateAdmin, requireAdminRole } from '../../middleware/auth.middleware';
 import { validateRequest } from '../../middleware/validate.middleware';
 import {
   adminLoginSchema,
@@ -74,10 +74,13 @@ router.post('/auth/login', validateRequest(adminLoginSchema), handleAdminLogin);
 router.post('/auth/register', validateRequest(registerSchema), handleRegister);
 router.post('/auth/logout', handleAdminLogout);
 
-// Protected routes
+// Protected routes (authenticated user)
 router.use(authenticateAdmin as any);
 
 router.get('/auth/me', handleGetMe as any);
+
+// Admin-only routes (blocks normal USER role with 403 Forbidden)
+router.use(requireAdminRole as any);
 
 // Dashboard
 router.get('/stats', handleGetDashboardStats);

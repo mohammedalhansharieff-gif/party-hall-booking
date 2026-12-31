@@ -42,3 +42,17 @@ export const authenticateAdmin = (
     });
   }
 };
+
+export const requireAdminRole = (
+  req: AuthenticatedRequest,
+  res: Response,
+  next: NextFunction
+) => {
+  if (!req.admin || (req.admin.role !== 'ADMIN' && req.admin.role !== 'SUPER_ADMIN')) {
+    return res.status(403).json({
+      success: false,
+      message: 'Admin access required.',
+    });
+  }
+  next();
+};

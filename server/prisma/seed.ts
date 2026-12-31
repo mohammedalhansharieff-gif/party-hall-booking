@@ -6,21 +6,30 @@ const prisma = new PrismaClient();
 async function main() {
   console.log('🌱 Starting database seed...');
 
-  // 1. Seed Admin User
-  const adminEmail = 'admin@hallbooking.com';
+  // 1. Seed Super Admin User (supports personal ADMIN_EMAIL & ADMIN_PASSWORD env vars)
+  const adminEmail = (process.env.ADMIN_EMAIL || 'admin@hallbooking.com').trim().toLowerCase();
+  const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
+  const adminName = process.env.ADMIN_NAME || 'Super Admin';
   const existingAdmin = await prisma.adminUser.findUnique({ where: { email: adminEmail } });
 
   if (!existingAdmin) {
-    const passwordHash = await bcrypt.hash('admin123', 12);
+    const passwordHash = await bcrypt.hash(adminPassword, 12);
     await prisma.adminUser.create({
       data: {
         email: adminEmail,
         passwordHash,
-        name: 'Super Admin',
+        name: adminName,
         role: 'SUPER_ADMIN',
       },
     });
-    console.log('✅ Admin user created: admin@hallbooking.com / admin123');
+    console.log(`✅ Admin user created: ${adminEmail}`);
+  } else if (process.env.ADMIN_PASSWORD) {
+    const passwordHash = await bcrypt.hash(adminPassword, 12);
+    await prisma.adminUser.update({
+      where: { email: adminEmail },
+      data: { passwordHash, role: 'SUPER_ADMIN', name: adminName },
+    });
+    console.log(`✅ Admin credentials synced from environment for: ${adminEmail}`);
   } else {
     console.log('ℹ️ Admin user already exists');
   }
