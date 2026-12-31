@@ -21,6 +21,8 @@ import {
   handleInitiateLogin,
   handleVerifyOtp,
   handleResendOtp,
+  handleForgotPassword,
+  handleResetPassword,
 } from './admin.controller';
 import { authenticateAdmin, requireAdminRole } from '../../middleware/auth.middleware';
 import { validateRequest } from '../../middleware/validate.middleware';
@@ -29,6 +31,8 @@ import {
   registerSchema,
   verifyOtpSchema,
   resendOtpSchema,
+  forgotPasswordSchema,
+  resetPasswordSchema,
   updateBookingStatusSchema,
 } from './admin.schema';
 import { createHallSchema, updateHallSchema } from '../halls/hall.schema';
@@ -70,6 +74,8 @@ const upload = multer({
 router.post('/auth/send-otp', validateRequest(adminLoginSchema), handleInitiateLogin);
 router.post('/auth/verify-otp', validateRequest(verifyOtpSchema), handleVerifyOtp);
 router.post('/auth/resend-otp', validateRequest(resendOtpSchema), handleResendOtp);
+router.post('/auth/forgot-password', validateRequest(forgotPasswordSchema), handleForgotPassword);
+router.post('/auth/reset-password', validateRequest(resetPasswordSchema), handleResetPassword);
 router.post('/auth/login', validateRequest(adminLoginSchema), handleAdminLogin);
 router.post('/auth/register', validateRequest(registerSchema), handleRegister);
 router.post('/auth/logout', handleAdminLogout);

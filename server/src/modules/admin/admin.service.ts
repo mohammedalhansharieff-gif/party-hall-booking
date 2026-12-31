@@ -182,6 +182,51 @@ export const resendOtpForUser = async (email: string) => {
   };
 };
 
+export const initiatePasswordReset = async (email: string) => {
+  const normalizedEmail = email.toLowerCase().trim();
+  const user = await prisma.adminUser.findUnique({
+    where: { email: normalizedEmail },
+  });
+
+  // Always return a generic response if the account doesn't exist (prevents email enumeration)
+  if (!user) {
+    return { email: normalizedEmail, sent: false };
+  }
+
+  await createAndSendOtp(
+    user.email,
+    { id: user.id, email: user.email, name: user.name, role: user.role },
+    'RESET'
+  );
+
+  return { email: user.email, sent: true };
+};
+
+export const confirmPasswordReset = async (
+  email: string,
+  otp: string,
+  newPassword: string
+) => {
+  const normalizedEmail = email.toLowerCase().trim();
+  const result = await verifyOtpCode(normalizedEmail, otp);
+
+  if (!result.success) {
+    throw new Error(result.error || 'Invalid or expired reset code');
+  }
+
+  if (result.type !== 'RESET') {
+    throw new Error('Invalid reset code. Please request a new password reset code.');
+  }
+
+  const passwordHash = await bcrypt.hash(newPassword, 12);
+  await prisma.adminUser.update({
+    where: { email: normalizedEmail },
+    data: { passwordHash },
+  });
+
+  return { email: normalizedEmail };
+};
+
 export const adminLogin = async (email: string, password: string) => {
   const admin = await prisma.adminUser.findUnique({
     where: { email: email.toLowerCase().trim() },

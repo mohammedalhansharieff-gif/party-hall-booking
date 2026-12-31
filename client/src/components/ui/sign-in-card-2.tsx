@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuthStore } from '@/store/authStore';
+import api from '@/api/client';
 import toast from 'react-hot-toast';
 
 import { cn } from "@/lib/utils"
@@ -44,7 +45,10 @@ export function Component() {
   const location = useLocation();
   const { login, signup, requestLoginOtp, requestSignupOtp, verifyLoginOtp, resendLoginOtp, token } = useAuthStore();
   
-  const [step, setStep] = useState<'form' | 'otp'>('form');
+  const [step, setStep] = useState<'form' | 'otp' | 'forgot' | 'reset'>('form');
+  const [resetCode, setResetCode] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmNewPassword, setConfirmNewPassword] = useState("");
   const [isSignUp, setIsSignUp] = useState(location.pathname === '/signup');
   const [showPassword, setShowPassword] = useState(false);
   const [name, setName] = useState("");
@@ -108,6 +112,62 @@ export function Component() {
   const handleMouseLeave = () => {
     mouseX.set(0);
     mouseY.set(0);
+  };
+
+  const handleSendResetCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email.trim() || !email.includes('@')) {
+      toast.error('Please enter a valid email address');
+      return;
+    }
+    setIsLoading(true);
+    try {
+      const res = await api.post('/auth/forgot-password', { email: email.trim() });
+      toast.success(res.data?.message || 'If an account exists, a 6-digit reset code has been sent.');
+      setResetCode('');
+      setNewPassword('');
+      setConfirmNewPassword('');
+      setStep('reset');
+    } catch (err: any) {
+      toast.error(err?.message || 'Failed to send reset code. Please check email settings.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleResetPasswordSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!/^\d{6}$/.test(resetCode.trim())) {
+      toast.error('Please enter the 6-digit reset code sent to your email');
+      return;
+    }
+    if (newPassword.length < 6) {
+      toast.error('New password must be at least 6 characters');
+      return;
+    }
+    if (newPassword !== confirmNewPassword) {
+      toast.error('Passwords do not match');
+      return;
+    }
+    setIsLoading(true);
+    try {
+      const res = await api.post('/auth/reset-password', {
+        email: email.trim(),
+        otp: resetCode.trim(),
+        newPassword,
+      });
+      toast.success(res.data?.message || 'Password updated! Please sign in with your new password.');
+      setPassword('');
+      setResetCode('');
+      setNewPassword('');
+      setConfirmNewPassword('');
+      setStep('form');
+      setIsSignUp(false);
+    } catch (err: any) {
+      toast.error(err?.message || 'Invalid or expired reset code');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleToggleMode = (signUpMode: boolean) => {
@@ -633,9 +693,13 @@ export function Component() {
                         </div>
                         
                         <div className="text-xs relative group/link">
-                          <Link href="/check-booking" className="text-[#E7CA70]/80 hover:text-white transition-colors duration-200">
-                            Track Booking?
-                          </Link>
+                          <button
+                            type="button"
+                            onClick={() => setStep('forgot')}
+                            className="text-[#E7CA70]/90 hover:text-white transition-colors duration-200 underline cursor-pointer"
+                          >
+                            Forgot password?
+                          </button>
                         </div>
                       </div>
                     )}
@@ -716,6 +780,154 @@ export function Component() {
                     </div>
                   </form>
                 </>
+              ) : step === 'forgot' ? (
+                /* Forgot Password: Enter email to receive 6-digit reset code */
+                <div className="space-y-4">
+                  <div className="text-center space-y-1 mb-4">
+                    <div className="mx-auto w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#835D12] via-[#A17619] to-[#C39626] border border-[#E7CA70]/40 flex items-center justify-center shadow-lg shadow-amber-950/40">
+                      <Mail className="w-6 h-6 text-white drop-shadow" />
+                    </div>
+                    <h2 className="text-2xl font-serif font-bold text-white tracking-tight">
+                      Reset Password
+                    </h2>
+                    <p className="text-[#E7CA70]/80 text-xs font-medium">
+                      Enter your account email to receive a 6-digit reset code
+                    </p>
+                  </div>
+
+                  <form onSubmit={handleSendResetCode} className="space-y-4">
+                    <div className="relative flex items-center overflow-hidden rounded-xl">
+                      <Mail className="absolute left-3 w-4 h-4 text-white/40" />
+                      <Input
+                        type="email"
+                        placeholder="Email address"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        required
+                        className="w-full bg-white/5 border border-white/10 focus:border-[#E7CA70]/60 text-white placeholder:text-white/30 h-11 transition-all duration-300 pl-10 pr-3"
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={isLoading}
+                      className="w-full bg-gradient-to-r from-[#A17619] via-[#B88924] to-[#C39626] text-white font-bold h-11 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-amber-950/40 cursor-pointer disabled:opacity-60"
+                    >
+                      {isLoading ? (
+                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                      ) : (
+                        <>
+                          <span>Send Reset Code</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </>
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setStep('form')}
+                      className="w-full text-xs text-white/60 hover:text-[#E7CA70] flex items-center justify-center gap-1.5 pt-1 cursor-pointer transition-colors"
+                    >
+                      <ArrowLeft className="w-3.5 h-3.5" />
+                      <span>Back to Sign In</span>
+                    </button>
+                  </form>
+                </div>
+              ) : step === 'reset' ? (
+                /* Reset Password: Enter 6-digit code + new password */
+                <div className="space-y-4">
+                  <div className="text-center space-y-1 mb-4">
+                    <div className="mx-auto w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#835D12] via-[#A17619] to-[#C39626] border border-[#E7CA70]/40 flex items-center justify-center shadow-lg shadow-amber-950/40">
+                      <ShieldCheck className="w-6 h-6 text-white drop-shadow" />
+                    </div>
+                    <h2 className="text-2xl font-serif font-bold text-white tracking-tight">
+                      Create New Password
+                    </h2>
+                    <p className="text-[#E7CA70]/80 text-xs font-medium">
+                      Enter the 6-digit code sent to <span className="text-white underline">{email}</span>
+                    </p>
+                  </div>
+
+                  <form onSubmit={handleResetPasswordSubmit} className="space-y-3">
+                    <div className="relative flex items-center overflow-hidden rounded-xl">
+                      <ShieldCheck className="absolute left-3 w-4 h-4 text-white/40" />
+                      <Input
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={6}
+                        placeholder="6-digit reset code"
+                        value={resetCode}
+                        onChange={(e) => setResetCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                        required
+                        className="w-full bg-white/5 border border-white/10 focus:border-[#E7CA70]/60 text-white placeholder:text-white/30 h-11 pl-10 pr-3 tracking-widest"
+                      />
+                    </div>
+
+                    <div className="relative flex items-center overflow-hidden rounded-xl">
+                      <Lock className="absolute left-3 w-4 h-4 text-white/40" />
+                      <Input
+                        type={showPassword ? "text" : "password"}
+                        placeholder="New password (min 6 chars)"
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                        required
+                        className="w-full bg-white/5 border border-white/10 focus:border-[#E7CA70]/60 text-white placeholder:text-white/30 h-11 pl-10 pr-10"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword(!showPassword)}
+                        className="absolute right-3 text-white/40 hover:text-white cursor-pointer"
+                      >
+                        {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      </button>
+                    </div>
+
+                    <div className="relative flex items-center overflow-hidden rounded-xl">
+                      <Lock className="absolute left-3 w-4 h-4 text-white/40" />
+                      <Input
+                        type={showPassword ? "text" : "password"}
+                        placeholder="Confirm new password"
+                        value={confirmNewPassword}
+                        onChange={(e) => setConfirmNewPassword(e.target.value)}
+                        required
+                        className="w-full bg-white/5 border border-white/10 focus:border-[#E7CA70]/60 text-white placeholder:text-white/30 h-11 pl-10 pr-3"
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={isLoading}
+                      className="w-full bg-gradient-to-r from-[#A17619] via-[#B88924] to-[#C39626] text-white font-bold h-11 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-amber-950/40 cursor-pointer disabled:opacity-60 mt-2"
+                    >
+                      {isLoading ? (
+                        <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                      ) : (
+                        <>
+                          <CheckCircle2 className="w-4 h-4" />
+                          <span>Update Password</span>
+                        </>
+                      )}
+                    </button>
+
+                    <div className="flex items-center justify-between pt-1 text-xs">
+                      <button
+                        type="button"
+                        onClick={() => setStep('forgot')}
+                        className="text-[#E7CA70]/80 hover:text-white underline cursor-pointer"
+                      >
+                        Resend code
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setStep('form')}
+                        className="text-white/60 hover:text-[#E7CA70] flex items-center gap-1 cursor-pointer"
+                      >
+                        <ArrowLeft className="w-3.5 h-3.5" />
+                        <span>Back to Sign In</span>
+                      </button>
+                    </div>
+                  </form>
+                </div>
               ) : (
                 /* Step 2: 6-Digit OTP Verification View */
                 <div className="space-y-4">

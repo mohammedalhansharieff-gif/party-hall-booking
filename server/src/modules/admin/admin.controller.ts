@@ -110,6 +110,40 @@ export const handleResendOtp = async (req: Request, res: Response, next: NextFun
   }
 };
 
+export const handleForgotPassword = async (req: Request, res: Response, _next: NextFunction) => {
+  try {
+    const { email } = req.body;
+    await adminService.initiatePasswordReset(email);
+
+    return res.json({
+      success: true,
+      message: 'If an account exists with this email, a 6-digit reset code has been sent.',
+    });
+  } catch (error: any) {
+    return res.status(error.statusCode || 502).json({
+      success: false,
+      message: error.message || 'Failed to send password reset code. Please try again.',
+    });
+  }
+};
+
+export const handleResetPassword = async (req: Request, res: Response, _next: NextFunction) => {
+  try {
+    const { email, otp, newPassword } = req.body;
+    await adminService.confirmPasswordReset(email, otp, newPassword);
+
+    return res.json({
+      success: true,
+      message: 'Password updated successfully! You can now sign in with your new password.',
+    });
+  } catch (error: any) {
+    return res.status(400).json({
+      success: false,
+      message: error.message || 'Failed to reset password.',
+    });
+  }
+};
+
 export const handleAdminLogin = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { email, password } = req.body;

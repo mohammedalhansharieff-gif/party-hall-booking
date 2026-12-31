@@ -20,6 +20,8 @@ import {
   handleInitiateLogin,
   handleVerifyOtp,
   handleResendOtp,
+  handleForgotPassword,
+  handleResetPassword,
 } from './modules/admin/admin.controller';
 import { validateRequest } from './middleware/validate.middleware';
 import {
@@ -27,6 +29,8 @@ import {
   registerSchema,
   verifyOtpSchema,
   resendOtpSchema,
+  forgotPasswordSchema,
+  resetPasswordSchema,
 } from './modules/admin/admin.schema';
 
 const app = express();
@@ -117,6 +121,8 @@ app.post('/api/auth/send-otp', validateRequest(adminLoginSchema), handleInitiate
 app.post('/api/auth/register-otp', validateRequest(registerSchema), handleInitiateRegister);
 app.post('/api/auth/verify-otp', validateRequest(verifyOtpSchema), handleVerifyOtp);
 app.post('/api/auth/resend-otp', validateRequest(resendOtpSchema), handleResendOtp);
+app.post('/api/auth/forgot-password', validateRequest(forgotPasswordSchema), handleForgotPassword);
+app.post('/api/auth/reset-password', validateRequest(resetPasswordSchema), handleResetPassword);
 app.post('/api/auth/login', validateRequest(adminLoginSchema), handleAdminLogin);
 app.post('/api/auth/register', validateRequest(registerSchema), handleRegister);
 app.post('/api/auth/logout', handleAdminLogout);

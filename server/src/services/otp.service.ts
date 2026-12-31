@@ -18,7 +18,7 @@ export interface OtpEntry {
     name: string;
     role: string;
   };
-  type: 'LOGIN' | 'SIGNUP';
+  type: 'LOGIN' | 'SIGNUP' | 'RESET';
   pendingUser?: PendingUser;
 }
 
@@ -44,7 +44,7 @@ export const getOtpEntry = (email: string): OtpEntry | undefined => {
 export const createAndSendOtp = async (
   email: string,
   user: { id?: number; email: string; name: string; role?: string },
-  type: 'LOGIN' | 'SIGNUP' = 'LOGIN',
+  type: 'LOGIN' | 'SIGNUP' | 'RESET' = 'LOGIN',
   pendingPasswordHash?: string
 ): Promise<string> => {
   const normalizedEmail = email.toLowerCase().trim();
@@ -116,7 +116,7 @@ export const verifyOtpCode = async (
 ): Promise<{
   success: boolean;
   user?: { id: number; email: string; name: string; role: string };
-  type?: 'LOGIN' | 'SIGNUP';
+  type?: 'LOGIN' | 'SIGNUP' | 'RESET';
   pendingUser?: PendingUser;
   error?: string;
 }> => {
