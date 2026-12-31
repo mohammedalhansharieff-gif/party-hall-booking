@@ -22,6 +22,7 @@ export const HallCard: React.FC<HallCardProps> = ({ hall }) => {
           alt={hall.name}
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           loading="lazy"
+          decoding="async"
           onError={(e) => {
             const target = e.currentTarget;
             if (target.src !== fallbackImage) {

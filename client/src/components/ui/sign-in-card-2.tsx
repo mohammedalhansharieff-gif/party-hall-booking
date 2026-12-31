@@ -342,9 +342,9 @@ export function Component() {
           whileHover={{ z: 10 }}
         >
           <div className="relative group">
-            {/* Card glow effect */}
+            {/* Card glow effect (desktop only for silky mobile 60fps) */}
             <motion.div 
-              className="absolute -inset-[1px] rounded-2xl opacity-0 group-hover:opacity-70 transition-opacity duration-700"
+              className="hidden md:block absolute -inset-[1px] rounded-2xl opacity-0 group-hover:opacity-70 transition-opacity duration-700"
               animate={{
                 boxShadow: [
                   "0 0 15px 2px rgba(195,150,38,0.15)",
@@ -361,8 +361,8 @@ export function Component() {
               }}
             />
 
-            {/* Traveling light beam effect */}
-            <div className="absolute -inset-[1px] rounded-2xl overflow-hidden pointer-events-none">
+            {/* Traveling light beam effect (desktop only to prevent mobile layout thrashing) */}
+            <div className="hidden md:block absolute -inset-[1px] rounded-2xl overflow-hidden pointer-events-none">
               <motion.div 
                 className="absolute top-0 left-0 h-[2px] w-[50%] bg-gradient-to-r from-transparent via-[#E7CA70] to-transparent opacity-80"
                 animate={{ 

@@ -45,7 +45,7 @@ export const HallGallery: React.FC<HallGalleryProps> = ({ images, hallName }) =>
                   : 'border-transparent opacity-70 hover:opacity-100'
               }`}
             >
-              <img src={img} alt="thumbnail" className="w-full h-full object-cover" />
+              <img src={img} alt="thumbnail" loading="lazy" decoding="async" className="w-full h-full object-cover" />
             </button>
           ))}
         </div>

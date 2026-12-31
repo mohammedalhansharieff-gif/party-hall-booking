@@ -4,8 +4,9 @@
 
 @layer base {
   html, body {
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-overflow-scrolling: touch;
+    touch-action: manipulation;
   }
 
   body {
@@ -20,7 +21,7 @@
   }
 }
 
-/* Mobile performance: disable heavy GPU backdrop-blur compositing during scroll */
+/* Mobile performance: disable heavy GPU backdrop-blur & costly shadows during scroll */
 @media (max-width: 767px), (pointer: coarse) {
   .backdrop-blur-sm,
   .backdrop-blur,
@@ -31,6 +32,11 @@
   .backdrop-blur-3xl {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+  }
+
+  .shadow-xl,
+  .shadow-2xl {
+    box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.12) !important;
   }
 }
 

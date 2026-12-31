@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { Toaster } from 'react-hot-toast';
 import { Navbar } from './components/common/Navbar';
 import { Footer } from './components/common/Footer';
@@ -21,6 +22,11 @@ import { useAuthStore } from './store/authStore';
 export const App: React.FC = () => {
   const { token, checkAuth } = useAuthStore();
   const location = useLocation();
+  const [isMobileDevice] = useState(
+    () =>
+      typeof window !== 'undefined' &&
+      (window.innerWidth < 768 || window.matchMedia('(pointer: coarse)').matches)
+  );
   const isAuthPage =
     location.pathname === '/login' ||
     location.pathname === '/signup' ||
@@ -33,7 +39,7 @@ export const App: React.FC = () => {
   // Gatekeeper: If user is not logged in, redirect them immediately to login/signup
   if (!token && !isAuthPage) {
     return (
-      <>
+      <MotionConfig reducedMotion={isMobileDevice ? 'always' : 'user'}>
         <Toaster
           position="top-right"
           toastOptions={{
@@ -52,7 +58,7 @@ export const App: React.FC = () => {
           <Route path="/signup" element={<SignInCard2 />} />
           <Route path="*" element={<Navigate to="/login" state={{ from: location }} replace />} />
         </Routes>
-      </>
+      </MotionConfig>
     );
   }
 
@@ -64,7 +70,7 @@ export const App: React.FC = () => {
   // If visiting the auth page standalone (login / signup)
   if (isAuthPage) {
     return (
-      <>
+      <MotionConfig reducedMotion={isMobileDevice ? 'always' : 'user'}>
         <Toaster
           position="top-right"
           toastOptions={{
@@ -84,13 +90,14 @@ export const App: React.FC = () => {
           <Route path="/admin/login" element={<SignInCard2 />} />
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
-      </>
+      </MotionConfig>
     );
   }
 
   // Authenticated: The entire website is accessible with luxury styling, navigation, and footer
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5EDE0] font-sans text-slate-800 relative">
+    <MotionConfig reducedMotion={isMobileDevice ? 'always' : 'user'}>
+      <div className="min-h-screen flex flex-col bg-[#F5EDE0] font-sans text-slate-800 relative">
       {/* Background silk gradient */}
       <AnimatedGradient
         variant="beige"
@@ -136,7 +143,8 @@ export const App: React.FC = () => {
         </Routes>
       </main>
       <Footer />
-    </div>
+      </div>
+    </MotionConfig>
   );
 };
 
