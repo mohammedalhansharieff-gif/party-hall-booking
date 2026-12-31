@@ -40,6 +40,59 @@
   }
 }
 
+/* Pure GPU-composited viscous silk animation for mobile (60/120fps, zero WebGL lag) */
+.viscous-blob {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.viscous-blob-1 {
+  width: 115vw;
+  height: 115vw;
+  top: -25vw;
+  left: -30vw;
+  background: radial-gradient(circle at 40% 40%, #FAF5EB 0%, #EDE3D4 45%, transparent 72%);
+  animation: viscousFlow1 14s ease-in-out infinite alternate;
+}
+
+.viscous-blob-2 {
+  width: 120vw;
+  height: 120vw;
+  bottom: -35vw;
+  right: -35vw;
+  background: radial-gradient(circle at 60% 60%, #D1C4B2 0%, #E0D6C7 45%, transparent 72%);
+  animation: viscousFlow2 17s ease-in-out infinite alternate;
+}
+
+.viscous-blob-3 {
+  width: 100vw;
+  height: 100vw;
+  top: 25%;
+  left: 10%;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 252, 244, 0.9) 0%, rgba(224, 214, 199, 0.55) 45%, transparent 70%);
+  animation: viscousFlow3 12s ease-in-out infinite alternate;
+}
+
+@keyframes viscousFlow1 {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(22vw, 18vh, 0) scale(1.12); }
+  100% { transform: translate3d(10vw, 35vh, 0) scale(0.96); }
+}
+
+@keyframes viscousFlow2 {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-24vw, -16vh, 0) scale(1.15); }
+  100% { transform: translate3d(-8vw, -30vh, 0) scale(0.95); }
+}
+
+@keyframes viscousFlow3 {
+  0%   { transform: translate3d(-10vw, -6vh, 0) scale(0.95); }
+  50%  { transform: translate3d(14vw, 10vh, 0) scale(1.18); }
+  100% { transform: translate3d(-6vw, 18vh, 0) scale(1.04); }
+}
+
 /* Luxury Gold & Beige Utilities */
 .text-gold-gradient {
   background: linear-gradient(135deg, #A17619 0%, #C39626 40%, #835D12 100%);

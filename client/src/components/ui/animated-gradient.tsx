@@ -646,22 +646,32 @@ export function AnimatedGradient({
     };
   }, [variant, speed, interactive]);
 
+  const isBeige = variant === "beige";
+
   return (
     <div
       ref={containerRef}
       className={cn(
-        "relative overflow-hidden bg-[#FAF7F2] touch-auto",
+        "relative overflow-hidden bg-[#F5EEE0] touch-auto",
         className,
       )}
       style={
-        variant === "beige"
+        isBeige
           ? {
-              backgroundImage:
-                "radial-gradient(ellipse at 15% 15%, rgba(250, 245, 235, 0.95) 0%, transparent 55%), radial-gradient(ellipse at 85% 25%, rgba(224, 214, 199, 0.85) 0%, transparent 55%), radial-gradient(ellipse at 50% 85%, rgba(209, 196, 178, 0.7) 0%, transparent 60%), linear-gradient(135deg, #F5EEE0 0%, #EDE3D4 45%, #E0D6C7 100%)",
+              background:
+                "linear-gradient(135deg, #F5EEE0 0%, #E8DDD0 50%, #EFE6D8 100%)",
             }
           : undefined
       }
     >
+      {/* Silky GPU-only moving viscous beige layers (visible on mobile at 60/120fps, 0% WebGL cost) */}
+      {isBeige && (
+        <div className="md:hidden absolute inset-0 overflow-hidden pointer-events-none" style={{ opacity }}>
+          <div className="viscous-blob viscous-blob-1" />
+          <div className="viscous-blob viscous-blob-2" />
+          <div className="viscous-blob viscous-blob-3" />
+        </div>
+      )}
       <canvas
         ref={canvasRef}
         className="absolute inset-0 h-full w-full pointer-events-none"
