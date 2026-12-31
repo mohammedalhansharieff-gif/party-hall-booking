@@ -32,13 +32,34 @@ interface AuthState {
   checkAuth: () => Promise<void>;
 }
 
-// Synchronously restore session from localStorage so refresh never kicks the user out
+// Keep SUPER_ADMIN/ADMIN persistent in localStorage; auto-logout regular USERs via sessionStorage
+const isPersistentAdmin = (admin: AdminUser | null | undefined) =>
+  admin?.role === 'SUPER_ADMIN';
+
+const clearAuthStorage = () => {
+  localStorage.removeItem('admin_token');
+  localStorage.removeItem('admin_user');
+  sessionStorage.removeItem('admin_token');
+  sessionStorage.removeItem('admin_user');
+};
+
+const saveAuthStorage = (token: string, admin: AdminUser) => {
+  clearAuthStorage();
+  const storage = isPersistentAdmin(admin) ? localStorage : sessionStorage;
+  storage.setItem('admin_token', token);
+  storage.setItem('admin_user', JSON.stringify(admin));
+};
+
+// Synchronously restore session (sessionStorage for regular users, localStorage for SUPER_ADMIN/ADMIN)
 const getInitialAuth = () => {
-  const token = localStorage.getItem('admin_token');
+  const sessionToken = sessionStorage.getItem('admin_token');
+  const localToken = localStorage.getItem('admin_token');
+  const token = sessionToken || localToken;
+  const storage = sessionToken ? sessionStorage : localStorage;
   let admin: AdminUser | null = null;
   if (token) {
     try {
-      const stored = localStorage.getItem('admin_user');
+      const stored = storage.getItem('admin_user');
       if (stored) {
         admin = JSON.parse(stored);
       }
@@ -59,8 +80,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   requestLoginOtp: async (email, password) => {
     const res = await apiInitiateLogin(email, password);
     if (!res.requiresOtp && res.data) {
-      localStorage.setItem('admin_token', res.data.token);
-      localStorage.setItem('admin_user', JSON.stringify(res.data.admin));
+      saveAuthStorage(res.data.token, res.data.admin);
       set({ admin: res.data.admin, token: res.data.token, isLoading: false });
     }
     return res;
@@ -73,8 +93,7 @@ export const useAuthStore = create<AuthState>((set) => ({
 
   verifyLoginOtp: async (email, otp) => {
     const { admin, token } = await apiVerifyOtp(email, otp);
-    localStorage.setItem('admin_token', token);
-    localStorage.setItem('admin_user', JSON.stringify(admin));
+    saveAuthStorage(token, admin);
     set({ admin, token, isLoading: false });
   },
 
@@ -85,15 +104,13 @@ export const useAuthStore = create<AuthState>((set) => ({
 
   login: async (email, password) => {
     const { admin, token } = await apiLogin(email, password);
-    localStorage.setItem('admin_token', token);
-    localStorage.setItem('admin_user', JSON.stringify(admin));
+    saveAuthStorage(token, admin);
     set({ admin, token, isLoading: false });
   },
 
   signup: async (name, email, password) => {
     const { admin, token } = await apiSignup(name, email, password);
-    localStorage.setItem('admin_token', token);
-    localStorage.setItem('admin_user', JSON.stringify(admin));
+    saveAuthStorage(token, admin);
     set({ admin, token, isLoading: false });
   },
 
@@ -103,13 +120,12 @@ export const useAuthStore = create<AuthState>((set) => ({
     } catch {
       // ignore
     }
-    localStorage.removeItem('admin_token');
-    localStorage.removeItem('admin_user');
+    clearAuthStorage();
     set({ admin: null, token: null, isLoading: false });
   },
 
   checkAuth: async () => {
-    const token = localStorage.getItem('admin_token');
+    const token = sessionStorage.getItem('admin_token') || localStorage.getItem('admin_token');
     if (!token) {
       set({ admin: null, token: null, isLoading: false });
       return;
@@ -117,11 +133,10 @@ export const useAuthStore = create<AuthState>((set) => ({
 
     try {
       const admin = await getAdminProfile();
-      localStorage.setItem('admin_user', JSON.stringify(admin));
+      saveAuthStorage(token, admin);
       set({ admin, token, isLoading: false });
     } catch {
-      localStorage.removeItem('admin_token');
-      localStorage.removeItem('admin_user');
+      clearAuthStorage();
       set({ admin: null, token: null, isLoading: false });
     }
   },
