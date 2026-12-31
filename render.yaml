@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: grandvenues-party-hall
+    runtime: node
+    plan: free
+    buildCommand: npm run install:all && npm run prisma:generate --prefix server && npm run build
+    startCommand: cd server && npx prisma db push --skip-generate && npx tsx prisma/seed.ts && node dist/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        value: file:./dev.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 8h
