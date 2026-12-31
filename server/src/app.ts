@@ -31,43 +31,73 @@ import {
 
 const app = express();
 
+// Trust Render / reverse proxy for accurate client IP rate limiting
+app.set('trust proxy', 1);
+app.disable('x-powered-by');
+
 // Security Middleware
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: 'cross-origin' },
     contentSecurityPolicy: false,
+    hsts: { maxAge: 31536000, includeSubDomains: true },
+    frameguard: { action: 'deny' },
+    referrerPolicy: { policy: 'strict-origin-when-cross-origin' },
   })
+);
+
+const allowedOrigins = new Set(
+  [
+    ENV.CLIENT_URL,
+    process.env.RENDER_EXTERNAL_URL,
+  ].filter(Boolean) as string[]
 );
 
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow localhost frontend or tools
-      if (!origin || origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:')) {
+      // Allow same-origin / server-to-server requests
+      if (!origin) return callback(null, true);
+      // Allow local development origins
+      if (
+        process.env.NODE_ENV !== 'production' &&
+        (origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:'))
+      ) {
         return callback(null, true);
       }
-      if (origin === ENV.CLIENT_URL) {
+      if (allowedOrigins.has(origin)) {
         return callback(null, true);
       }
-      return callback(null, true); // Permissive in dev
+      return callback(new Error('Blocked by CORS policy'));
     },
     credentials: true,
   })
 );
 
-// Rate Limiter
+// General API Rate Limiter
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 300, // 300 requests per 15 minutes
+  max: 300,
   standardHeaders: true,
   legacyHeaders: false,
   message: { success: false, message: 'Too many requests, please try again later.' },
 });
 app.use('/api', limiter);
 
-// Parsing
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+// Strict Brute-Force Rate Limiter for Login / OTP / Register
+const authLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 15,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { success: false, message: 'Too many login attempts. Please wait 15 minutes.' },
+});
+app.use('/api/auth', authLimiter);
+app.use('/api/admin/auth', authLimiter);
+
+// Parsing (with body size limit to prevent payload DoS)
+app.use(express.json({ limit: '1mb' }));
+app.use(express.urlencoded({ extended: true, limit: '1mb' }));
 app.use(cookieParser());
 
 // Static Uploads Directory
